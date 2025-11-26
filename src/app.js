@@ -5,8 +5,26 @@ const authRoutes = require('./routes/authRoutes');
 const floreriaRoutes = require('./routes/floreriaRoutes');
 const errorHandler = require('./middlewares/errorHandler');
 const { swaggerUi, specs } = require('./config/swagger');
+const app = express();
+const dotenv = require('dotenv');
+const mysql = require('mysql2');
 
-const app = express(); 
+dotenv.config();
+const db = mysql.createConnection({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME
+});
+
+db.connect((err) => {
+  if (err) {
+    console.error('Error al conectarse a la base de datos', err);
+    return;
+  }
+  console.log('Conectado a la base de datos');
+});
+
 
 // CORS
 app.use(cors({
@@ -48,12 +66,12 @@ app.get('/', (req, res) => {
     }
   });
 });
- 
+
 
 // rutas de la API
 app.use('/api/auth', authRoutes);
 app.use('/api/florerias', floreriaRoutes);
- 
+
 
 // middleware de errores - siembre va al final del códig
 app.use(errorHandler);
