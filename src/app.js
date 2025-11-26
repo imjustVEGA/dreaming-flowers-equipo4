@@ -6,6 +6,7 @@ const floreriaRoutes = require('./routes/floreriaRoutes');
 const errorHandler = require('./middlewares/errorHandler');
 const { swaggerUi, specs } = require('./config/swagger');
 
+
 const app = express(); 
 
 // CORS
