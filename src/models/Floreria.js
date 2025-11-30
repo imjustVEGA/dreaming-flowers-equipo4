@@ -9,22 +9,22 @@ class Floreria {
       descripcion,
       logo,
       ubicacion,
-      /*telefono,
+      telefono,
       email,
-      horario,*/
-      estatus = 'activo',
+      horario,
+      estatus = '1',
       id_ciudad,
       id_usuario
     } = floreriaData;
 
     const sql = `
       INSERT INTO florerias 
-      (nombre, descripcion, logo, ubicacion, estatus, id_ciudad, id_usuario) 
+      ( nombre, descripcion, logo, ubicacion, telefono, email, horario, estatus, id_ciudad, id_usuario) 
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     const result = await query(sql, [
-      nombre, descripcion, logo, ubicacion, telefono, correo, horario, estatus, id_ciudad, id_usuario
+      nombre, descripcion, logo, ubicacion, telefono, email, horario, estatus, id_ciudad, id_usuario
     ]);
 
     return this.findById(result.insertId);
@@ -119,7 +119,7 @@ class Floreria {
     const values = [];
 
     const allowedFields = [
-      'nombre', 'descripcion', 'logo', 'ubicacion', 
+      'nombre', 'descripcion', 'logo', 'ubicacion',
       'telefono', 'email', 'horario', 'estatus', 'id_ciudad'
     ];
 
@@ -138,7 +138,7 @@ class Floreria {
 
     const sql = `UPDATE florerias SET ${fields.join(', ')} WHERE id = ?`;
     await query(sql, values);
-    
+
     return this.findById(id);
   }
 
